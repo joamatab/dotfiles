@@ -90,6 +90,8 @@ abbr -a sus systemctl suspend
 abbr -a susl lock_and_suspend
 abbr -a sleepon 'xset s on +dpms'
 abbr -a sleepoff 'xset s off -dpms'
+abbr -a sleeponmac 'sudo pmset -c sleep 0'
+abbr -a sleepoffmac 'sudo pmset -c sleep 1'
 abbr -a t trash
 abbr -a timela 'timedatectl set-timezone America/Los_Angeles'
 abbr -a timemadrid 'timedatectl set-timezone Europe/Madrid'

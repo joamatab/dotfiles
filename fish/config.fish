@@ -269,3 +269,6 @@ set -gx PRE_COMMIT_COLOR never
 if type -q mise
     mise activate fish | source
 end
+
+# mr boxington (mbx): share Cargo builds across worktrees.
+fish_add_path "/Users/j/Library/Application Support/mbx/bin"
