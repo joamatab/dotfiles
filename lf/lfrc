@@ -190,7 +190,24 @@ cmd targz %tar cvzf "$f.tar.gz" "$f"
 cmd tarbz2 %tar cjvf "$f.tar.bz2" "$f"
 # }}}
 
+# copy the highlighted path to the system clipboard
+cmd copy-path %{{
+    [ -n "${f:-}" ] || exit 0
+
+    if command -v pbcopy >/dev/null 2>&1; then
+        printf '%s' "$f" | pbcopy
+    elif [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy >/dev/null 2>&1; then
+        printf '%s' "$f" | wl-copy >/dev/null 2>&1
+    elif command -v xclip >/dev/null 2>&1; then
+        printf '%s' "$f" | xclip -selection clipboard >/dev/null 2>&1
+    else
+        printf '%s\n' 'No clipboard command found' >&2
+        exit 1
+    fi
+}}
+
 # Mappings {{{
+map c copy-path
 map C clear
 map U unselect
 map ee $$EDITOR "$f"
